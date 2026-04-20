@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramyeon Station</title>
+  <meta name="description" content="Menú, fotos, horarios, ubicación y registro de eventos de Ramyeon Station.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff7f1;
+      --soft: #fdeee4;
+      --peach: #f8d9cb;
+      --coral: #f04a16;
+      --coral-2: #ff6f3c;
+      --pink: #e1a79c;
+      --ink: #4b241d;
+      --muted: #7c5a54;
+      --line: rgba(240, 74, 22, 0.14);
+      --shadow: 0 20px 45px rgba(112, 52, 38, 0.10);
+      --radius: 28px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Nunito", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(240,74,22,.09), transparent 22%),
+        radial-gradient(circle at top right, rgba(225,167,156,.24), transparent 28%),
+        linear-gradient(180deg, #fff9f5, var(--cream));
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(94%, var(--max)); margin: 0 auto; }
+    .title-font { font-family: "Baloo 2", "Nunito", sans-serif; letter-spacing: .01em; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,248,243,.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(75,36,29,.06);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1rem 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .9rem; min-width: 0;
+      font-weight: 900; font-size: 1.45rem;
+    }
+    .brand img { width: 56px; height: 56px; object-fit: contain; border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+    .nav-links {
+      display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; justify-content: flex-end;
+      font-weight: 800;
+    }
+    .nav-links a:not(.btn) { color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 999px; padding: 1rem 1.5rem;
+      font-weight: 900; transition: .2s ease; cursor: pointer;
+      font-family: "Nunito", sans-serif;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--coral), var(--coral-2)); color: #fff; box-shadow: var(--shadow); }
+    .btn-outline { background: rgba(255,255,255,.85); color: var(--ink); border: 1px solid var(--line); }
+    .hero {
+      padding: 3.6rem 0 2rem;
+      text-align: center;
+    }
+    .hero-shell {
+      padding: 3rem 1.5rem 2.5rem;
+      border-radius: 0 0 42px 42px;
+      background:
+        radial-gradient(circle at bottom left, rgba(240,74,22,.08), transparent 22%),
+        linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,247,241,.94));
+      box-shadow: inset 0 -1px 0 rgba(255,255,255,.7);
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.06; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5.3rem); max-width: 12ch; margin: 0 auto 1rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: 1.25rem; }
+    .hero-sub {
+      max-width: 780px;
+      margin: 0 auto 1.35rem;
+      font-size: clamp(1.16rem, 2vw, 1.55rem);
+      color: var(--muted);
+      text-wrap: balance;
+    }
+    .hero-copy {
+      max-width: 830px;
+      margin: 0 auto 1.6rem;
+      font-size: 1.12rem;
+      color: var(--muted);
+      text-align: justify;
+      text-align-last: center;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.4rem;
+    }
+    .chips {
+      display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center;
+    }
+    .chip {
+      padding: .82rem 1.35rem; border-radius: 999px; background: rgba(255,255,255,.8);
+      border: 1px solid var(--line); color: var(--muted); font-weight: 800;
+      box-shadow: 0 6px 20px rgba(112,52,38,.05);
+    }
+    section { padding: 1.25rem 0 2rem; }
+    .two-card {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.4rem;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(250,231,221,.75));
+      border: 1px solid rgba(240,74,22,.12);
+      border-radius: 30px; padding: 1rem; box-shadow: var(--shadow);
+    }
+    .menu-image {
+      border-radius: 22px; overflow: hidden;
+      background: #fff;
+    }
+    .menu-image img { width: 100%; height: 100%; object-fit: cover; }
+    .info-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.4rem; align-items: stretch;
+      margin-top: 1.5rem;
+    }
+    .info-main, .events-card {
+      background: rgba(255,255,255,.75);
+      border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+    .quick-tabs {
+      display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem;
+    }
+    .tab {
+      padding: .7rem 1rem; border-radius: 999px; background: linear-gradient(180deg,#fff,#fff7f2);
+      border: 1px solid var(--line); font-weight: 900; color: var(--muted);
+    }
+    .quick-links {
+      display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem;
+    }
+    .quick-link {
+      padding: 1rem 1.05rem; border-radius: 22px;
+      background: linear-gradient(180deg, #fff, #fff6ef);
+      border: 1px solid var(--line);
+    }
+    .quick-link strong { display:block; margin-bottom:.15rem; font-size:1.03rem; }
+    .quick-link span { color: var(--muted); }
+    .events-card {
+      text-align: center;
+      display:flex; flex-direction:column; justify-content:center;
+      background:
+        radial-gradient(circle at bottom left, rgba(240,74,22,.14), transparent 28%),
+        linear-gradient(180deg, rgba(254,239,230,.96), rgba(255,248,243,.9));
+    }
+    .events-card p { color: var(--muted); margin: .75rem 0 1.1rem; }
+    .gallery-wrap {
+      margin-top: 1rem;
+      background: rgba(255,255,255,.52);
+      border: 1px solid rgba(240,74,22,.10);
+      border-radius: 32px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .gallery {
+      columns: 4 210px;
+      column-gap: 1rem;
+    }
+    .gallery figure {
+      margin: 0 0 1rem;
+      break-inside: avoid;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(240,74,22,.1);
+      box-shadow: 0 14px 30px rgba(90,48,38,.08);
+    }
+    .gallery img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .section-intro {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 1.2rem;
+    }
+    .section-intro p {
+      color: var(--muted);
+      margin: .75rem auto 0;
+      text-align: center;
+    }
+    .hours-location {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem;
+      align-items: stretch;
+      margin-top: 1.35rem;
+    }
+    .hours-card, .location-card {
+      background: rgba(255,255,255,.84);
+      border: 1px solid var(--line);
+      border-radius: 30px; padding: 1.25rem; box-shadow: var(--shadow);
+    }
+    .hours-list { display:grid; gap:.9rem; margin-top:1rem; }
+    .hours-row {
+      display:flex; justify-content:space-between; gap:1rem; align-items:center;
+      padding: .95rem 1rem; border-radius: 18px; background:#fff8f3; border:1px solid rgba(240,74,22,.09);
+      font-weight: 800;
+    }
+    .hours-row span:last-child { color: var(--muted); text-align:right; }
+    .location-card {
+      display:grid; grid-template-columns: 1fr; gap: 1rem;
+    }
+    .location-copy {
+      padding: .25rem 0;
+    }
+    .location-copy p {
+      margin: .85rem 0 1rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .location-copy .address {
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .location-image {
+      border-radius: 24px; overflow: hidden; min-height: 280px; background: #fff0e7;
+      border: 1px solid var(--line);
+    }
+    .location-image img { width:100%; height:100%; object-fit:cover; }
+    footer {
+      padding: 1.5rem 0 3rem; color: var(--muted); text-align:center;
+    }
+    .foot {
+      border-top: 1px solid rgba(75,36,29,.08);
+      padding-top: 1.2rem;
+    }
+    @media (max-width: 920px) {
+      .nav { align-items: flex-start; }
+      .nav-links { gap: .85rem; }
+      .two-card, .info-grid, .hours-location { grid-template-columns: 1fr; }
+      .gallery { columns: 3 180px; }
+    }
+    @media (max-width: 640px) {
+      .brand { font-size: 1.1rem; }
+      .brand img { width: 48px; height: 48px; }
+      .nav-links a:not(.btn) { display:none; }
+      .hero-shell { padding: 2.3rem 1rem 2rem; border-radius: 0 0 30px 30px; }
+      .hero-copy { text-align: center; }
+      .quick-links { grid-template-columns: 1fr; }
+      .gallery { columns: 2 150px; }
+      .hours-row { flex-direction: column; align-items: flex-start; }
+      .hours-row span:last-child { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand title-font" href="#inicio">
+        <img src="assets/logo.png" alt="Logo de Ramyeon Station">
+        <span>Ramyeon Station</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#menu">Menú</a>
+        <a href="#galeria">Galería</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a class="btn btn-primary" href="https://instagram.com/ramyeonstation.mty" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-shell">
+        <h1 class="title-font">Sabores que unen, momentos que se quedan.</h1>
+        <p class="hero-sub">Ramyeon, bubble drinks y antojo coreano con mucha personalidad.</p>
+        <p class="hero-copy">
+          Descubre nuestro menú visual, encuentra horarios, revisa fotos reales y aparta tu lugar para eventos en un espacio pensado para disfrutar la experiencia de Ramyeon Station sin vueltas.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">Ver menú</a>
+          <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSdAuxxW7tFMEk9gjR-r3rY49hmPGcW4-a-wa9HfFr3JALfmnQ/viewform?usp=send_form" target="_blank" rel="noopener">Reserva tu evento</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Ramyeon</span>
+          <span class="chip">Banderillas</span>
+          <span class="chip">Reserva tu evento</span>
+          <span class="chip">Bubble tea</span>
+          <span class="chip">Viernes a domingo</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 class="title-font">Menú</h2>
+        </div>
+        <div class="two-card">
+          <article class="panel">
+            <div class="menu-image">
+              <img src="assets/menu-ramyeon.jpg" alt="Menú de ramyeon">
+            </div>
+          </article>
+          <article class="panel">
+            <div class="menu-image">
+              <img src="assets/menu-bebidas.jpg" alt="Menú de bebidas bubble milk">
+            </div>
+          </article>
+        </div>
+
+        <div class="info-grid">
+          <section class="info-main">
+            <div class="quick-tabs">
+              <span class="tab">Fotos</span>
+              <span class="tab">Ubicación</span>
+              <span class="tab">Horarios</span>
+            </div>
+            <div class="quick-links">
+              <a class="quick-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdAuxxW7tFMEk9gjR-r3rY49hmPGcW4-a-wa9HfFr3JALfmnQ/viewform?usp=send_form" target="_blank" rel="noopener">
+                <strong>Reserva tu evento</strong>
+                <span>Aparta tu lugar y revisa disponibilidad.</span>
+              </a>
+              <a class="quick-link" href="https://instagram.com/ramyeonstation.mty" target="_blank" rel="noopener">
+                <strong>Instagram</strong>
+                <span>Más fotos, novedades y contenido diario.</span>
+              </a>
+              <a class="quick-link" href="#horarios">
+                <strong>Horarios</strong>
+                <span>Viernes a domingo.</span>
+              </a>
+              <a class="quick-link" href="https://maps.google.com/?q=Francisco+Javier+Mina+777,+Barrio+Antiguo,+Monterrey,+NL" target="_blank" rel="noopener">
+                <strong>Cómo llegar</strong>
+                <span>Barrio Antiguo, Monterrey.</span>
+              </a>
+            </div>
+          </section>
+
+          <aside class="events-card">
+            <h2 class="title-font">¿Quieres ver nuestros próximos eventos?</h2>
+            <p>Encuentra la liga de registro y mantente pendiente de las próximas fechas.</p>
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdAuxxW7tFMEk9gjR-r3rY49hmPGcW4-a-wa9HfFr3JALfmnQ/viewform?usp=send_form" target="_blank" rel="noopener">Ver eventos</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 class="title-font">Galería</h2>
+          <p>Fotos reales de bebidas, ramyeon y antojos preparados en Ramyeon Station.</p>
+        </div>
+        <div class="gallery-wrap">
+          <div class="gallery">
+            <figure><img src="assets/galeria-01.jpg" alt="Foto de galería 1 de Ramyeon Station"></figure><figure><img src="assets/galeria-02.jpg" alt="Foto de galería 2 de Ramyeon Station"></figure><figure><img src="assets/galeria-03.jpg" alt="Foto de galería 3 de Ramyeon Station"></figure><figure><img src="assets/galeria-04.jpg" alt="Foto de galería 4 de Ramyeon Station"></figure><figure><img src="assets/galeria-05.jpg" alt="Foto de galería 5 de Ramyeon Station"></figure><figure><img src="assets/galeria-06.jpg" alt="Foto de galería 6 de Ramyeon Station"></figure><figure><img src="assets/galeria-07.jpg" alt="Foto de galería 7 de Ramyeon Station"></figure><figure><img src="assets/galeria-08.jpg" alt="Foto de galería 8 de Ramyeon Station"></figure><figure><img src="assets/galeria-09.jpg" alt="Foto de galería 9 de Ramyeon Station"></figure><figure><img src="assets/galeria-10.jpg" alt="Foto de galería 10 de Ramyeon Station"></figure><figure><img src="assets/galeria-11.jpg" alt="Foto de galería 11 de Ramyeon Station"></figure><figure><img src="assets/galeria-12.jpg" alt="Foto de galería 12 de Ramyeon Station"></figure><figure><img src="assets/galeria-13.jpg" alt="Foto de galería 13 de Ramyeon Station"></figure><figure><img src="assets/galeria-14.jpg" alt="Foto de galería 14 de Ramyeon Station"></figure><figure><img src="assets/galeria-15.jpg" alt="Foto de galería 15 de Ramyeon Station"></figure><figure><img src="assets/galeria-16.jpg" alt="Foto de galería 16 de Ramyeon Station"></figure><figure><img src="assets/galeria-17.jpg" alt="Foto de galería 17 de Ramyeon Station"></figure><figure><img src="assets/galeria-18.jpg" alt="Foto de galería 18 de Ramyeon Station"></figure><figure><img src="assets/galeria-19.jpg" alt="Foto de galería 19 de Ramyeon Station"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="horarios">
+      <div class="wrap">
+        <div class="hours-location">
+          <article class="hours-card">
+            <h2 class="title-font">Horarios</h2>
+            <div class="hours-list">
+              <div class="hours-row"><span>Viernes</span><span>2:30 PM – 9:00 PM</span></div>
+              <div class="hours-row"><span>Sábado</span><span>2:00 PM – 8:00 PM</span></div>
+              <div class="hours-row"><span>Domingo</span><span>2:00 PM – 8:00 PM</span></div>
+            </div>
+          </article>
+
+          <article class="location-card" id="ubicacion">
+            <div class="location-copy">
+              <h2 class="title-font" style="text-align:center;">Ubicación</h2>
+              <div class="address">Francisco Javier Mina 777, Barrio Antiguo, Centro, Monterrey, N.L.</div>
+              <p>Te esperamos en Barrio Antiguo para ramen, drinks y antojo coreano.</p>
+              <div style="display:flex; justify-content:center;">
+                <a class="btn btn-primary" href="https://maps.google.com/?q=Francisco+Javier+Mina+777,+Barrio+Antiguo,+Monterrey,+NL" target="_blank" rel="noopener">Abrir mapa</a>
+              </div>
+            </div>
+            <div class="location-image">
+              <img src="assets/ubicacion-imagen.jpg" alt="Imagen de Ramyeon Station">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>Ramyeon Station · Menú, fotos, horarios, ubicación y eventos.</p>
+    </div>
+  </footer>
+</body>
+</html>
